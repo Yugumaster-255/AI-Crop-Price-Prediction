@@ -1,0 +1,97 @@
+Date,Region,Crop,Price
+2023-01-15,Arusha,maize,85000
+2023-01-15,Dodoma,rice,120000
+2023-01-15,Mbeya,beans,150000
+2023-01-15,Mwanza,sunflower,200000
+2023-01-15,Dar es Salaam,wheat,100000
+2023-01-15,Tanga,sorghum,75000
+2023-01-15,Morogoro,millet,80000
+2023-01-15,Iringa,groundnuts,180000
+2023-02-15,Arusha,maize,87000
+2023-02-15,Dodoma,rice,125000
+2023-02-15,Mbeya,beans,155000
+2023-02-15,Mwanza,sunflower,205000
+2023-02-15,Dar es Salaam,wheat,105000
+2023-02-15,Tanga,sorghum,78000
+2023-02-15,Morogoro,millet,82000
+2023-02-15,Iringa,groundnuts,185000
+2023-03-15,Arusha,maize,90000
+2023-03-15,Dodoma,rice,130000
+2023-03-15,Mbeya,beans,160000
+2023-03-15,Mwanza,sunflower,210000
+2023-03-15,Dar es Salaam,wheat,110000
+2023-03-15,Tanga,sorghum,80000
+2023-03-15,Morogoro,millet,85000
+2023-03-15,Iringa,groundnuts,190000
+2023-04-15,Arusha,maize,92000
+2023-04-15,Dodoma,rice,135000
+2023-04-15,Mbeya,beans,165000
+2023-04-15,Mwanza,sunflower,215000
+2023-04-15,Dar es Salaam,wheat,115000
+2023-04-15,Tanga,sorghum,82000
+2023-04-15,Morogoro,millet,87000
+2023-04-15,Iringa,groundnuts,195000
+2023-05-15,Arusha,maize,95000
+2023-05-15,Dodoma,rice,140000
+2023-05-15,Mbeya,beans,170000
+2023-05-15,Mwanza,sunflower,220000
+2023-05-15,Dar es Salaam,wheat,120000
+2023-05-15,Tanga,sorghum,85000
+2023-05-15,Morogoro,millet,90000
+2023-05-15,Iringa,groundnuts,200000
+2023-06-15,Arusha,maize,98000
+2023-06-15,Dodoma,rice,145000
+2023-06-15,Mbeya,beans,175000
+2023-06-15,Mwanza,sunflower,225000
+2023-06-15,Dar es Salaam,wheat,125000
+2023-06-15,Tanga,sorghum,87000
+2023-06-15,Morogoro,millet,92000
+2023-06-15,Iringa,groundnuts,205000
+2023-07-15,Arusha,maize,100000
+2023-07-15,Dodoma,rice,150000
+2023-07-15,Mbeya,beans,180000
+2023-07-15,Mwanza,sunflower,230000
+2023-07-15,Dar es Salaam,wheat,130000
+2023-07-15,Tanga,sorghum,90000
+2023-07-15,Morogoro,millet,95000
+2023-07-15,Iringa,groundnuts,210000
+2023-08-15,Arusha,maize,102000
+2023-08-15,Dodoma,rice,155000
+2023-08-15,Mbeya,beans,185000
+2023-08-15,Mwanza,sunflower,235000
+2023-08-15,Dar es Salaam,wheat,135000
+2023-08-15,Tanga,sorghum,92000
+2023-08-15,Morogoro,millet,97000
+2023-08-15,Iringa,groundnuts,215000
+2023-09-15,Arusha,maize,105000
+2023-09-15,Dodoma,rice,160000
+2023-09-15,Mbeya,beans,190000
+2023-09-15,Mwanza,sunflower,240000
+2023-09-15,Dar es Salaam,wheat,140000
+2023-09-15,Tanga,sorghum,95000
+2023-09-15,Morogoro,millet,100000
+2023-09-15,Iringa,groundnuts,220000
+2023-10-15,Arusha,maize,108000
+2023-10-15,Dodoma,rice,165000
+2023-10-15,Mbeya,beans,195000
+2023-10-15,Mwanza,sunflower,245000
+2023-10-15,Dar es Salaam,wheat,145000
+2023-10-15,Tanga,sorghum,98000
+2023-10-15,Morogoro,millet,103000
+2023-10-15,Iringa,groundnuts,225000
+2023-11-15,Arusha,maize,110000
+2023-11-15,Dodoma,rice,170000
+2023-11-15,Mbeya,beans,200000
+2023-11-15,Mwanza,sunflower,250000
+2023-11-15,Dar es Salaam,wheat,150000
+2023-11-15,Tanga,sorghum,100000
+2023-11-15,Morogoro,millet,105000
+2023-11-15,Iringa,groundnuts,230000
+2023-12-15,Arusha,maize,112000
+2023-12-15,Dodoma,rice,175000
+2023-12-15,Mbeya,beans,205000
+2023-12-15,Mwanza,sunflower,255000
+2023-12-15,Dar es Salaam,wheat,155000
+2023-12-15,Tanga,sorghum,102000
+2023-12-15,Morogoro,millet,107000
+2023-12-15,Iringa,groundnuts,235000

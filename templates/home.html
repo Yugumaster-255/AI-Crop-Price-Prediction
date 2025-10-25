@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Nyumbani - Mfumo wa Kutabiri Bei za Mazao{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Hero Section -->
+        <div class="jumbotron bg-success text-white rounded p-5 mb-5">
+            <div class="container-fluid">
+                <h1 class="display-4">
+                    <i class="fas fa-seedling me-3"></i>
+                    Karibu kwenye Mfumo wa Kutabiri Bei za Mazao
+                </h1>
+                <p class="lead">
+                    Mfumo wa Kisasa wa AI unaosaidia wakulima wa Tanzania kufanya maamuzi sahihi kuhusu mazao.
+                </p>
+                <p class="lead">
+                    Modern AI system helping Tanzanian farmers make informed decisions about crops.
+                </p>
+                <hr class="my-4">
+                <p>Pata utabiri wa bei za mazao kwa kutumia teknolojia ya kisasa ya AI.</p>
+                <a class="btn btn-light btn-lg" href="{{ url_for('predict') }}" role="button">
+                    <i class="fas fa-chart-line me-2"></i>Anza Kutabiri Bei
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Vipengele vya Mfumo (System Features)</h2>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-brain fa-3x text-success mb-3"></i>
+                <h5 class="card-title">AI na Machine Learning</h5>
+                <p class="card-text">
+                    Tumia teknolojia ya kisasa ya AI kutabiri bei za mazao kwa usahihi wa juu.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-map-marker-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Kwa Mikoa ya Tanzania</h5>
+                <p class="card-text">
+                    Utabiri wa bei kwa mikoa mbalimbali: Arusha, Dodoma, Mbeya, Mwanza, na mengine.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="fas fa-mobile-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Inafanya Kazi kwenye Simu</h5>
+                <p class="card-text">
+                    Mfumo unaofanya kazi vizuri kwenye simu za rununu kwa wakulima wa vijijini.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How it Works Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Jinsi Mfumo Unavyofanya Kazi (How It Works)</h2>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="text-center">
+            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                <span class="fw-bold">1</span>
+            </div>
+            <h5>Pakia Data</h5>
+            <p>Pakia data ya bei za mazao za nyuma (CSV format)</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="text-center">
+            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                <span class="fw-bold">2</span>
+            </div>
+            <h5>Fundisha Model</h5>
+            <p>AI model inafundishwa kwa kutumia data ya nyuma</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="text-center">
+            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                <span class="fw-bold">3</span>
+            </div>
+            <h5>Chagua Mazao</h5>
+            <p>Chagua mazao, mkoa, na mwezi unataka kutabiri</p>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="text-center">
+            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                <span class="fw-bold">4</span>
+            </div>
+            <h5>Pata Utabiri</h5>
+            <p>Pata utabiri wa bei na kiwango cha kujiamini</p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-center mb-4">Vitendo vya Haraka (Quick Actions)</h2>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-upload fa-2x text-primary mb-3"></i>
+                <h5 class="card-title">Pakia Data ya Bei</h5>
+                <p class="card-text">Pakia faili la CSV lenye data ya bei za mazao</p>
+                <a href="{{ url_for('upload_data') }}" class="btn btn-primary">
+                    <i class="fas fa-upload me-2"></i>Pakia Data
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-2x text-success mb-3"></i>
+                <h5 class="card-title">Tabiri Bei ya Mazao</h5>
+                <p class="card-text">Pata utabiri wa bei ya mazao yako</p>
+                <a href="{{ url_for('predict') }}" class="btn btn-success">
+                    <i class="fas fa-chart-line me-2"></i>Anza Kutabiri
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Model Training Section -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>
+                    Usimamizi wa Model (Model Management)
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    Baada ya kupakia data, lazima ufundishe model ili iweze kutoa utabiri sahihi.
+                </p>
+                <a href="{{ url_for('train_model') }}" class="btn btn-warning">
+                    <i class="fas fa-graduation-cap me-2"></i>Fundisha Model
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

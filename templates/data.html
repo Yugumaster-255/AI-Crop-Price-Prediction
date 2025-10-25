@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Data - Mfumo wa Kutabiri Bei za Mazao{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-database me-2"></i>
+            Data ya Bei za Mazao
+        </h1>
+        <p class="lead">
+            Onyesha data ya bei za mazao zilizopakiwa kwenye mfumo.
+        </p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-table me-2"></i>
+                    Data ya Hivi Karibuni
+                </h5>
+                <div>
+                    <a href="{{ url_for('upload_data') }}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-upload me-1"></i>Pakia Data Mpya
+                    </a>
+                    <a href="{{ url_for('train_model') }}" class="btn btn-warning btn-sm">
+                        <i class="fas fa-graduation-cap me-1"></i>Fundisha Model
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                {% if data %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="dataTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Tarehe</th>
+                                <th>Mkoa</th>
+                                <th>Mazao</th>
+                                <th>Bei (TZS)</th>
+                                <th>Imeongezwa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in data %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ record[1] }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ record[2] }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">{{ record[3] }}</span>
+                                </td>
+                                <td class="fw-bold text-success">
+                                    {{ "{:,.0f}".format(record[4]) }}
+                                </td>
+                                <td class="text-muted small">
+                                    {{ record[5] }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Statistics -->
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body text-center">
+                                <h4>{{ data|length }}</h4>
+                                <p class="mb-0">Jumla ya Rekodi</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body text-center">
+                                <h4>{{ data|map(attribute=2)|unique|list|length }}</h4>
+                                <p class="mb-0">Mikoa</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body text-center">
+                                <h4>{{ data|map(attribute=3)|unique|list|length }}</h4>
+                                <p class="mb-0">Aina za Mazao</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body text-center">
+                                <h4>{{ "{:,.0f}".format(data|map(attribute=4)|sum / data|length) }}</h4>
+                                <p class="mb-0">Bei ya Wastani</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-database fa-3x text-muted mb-3"></i>
+                    <h5>Hakuna Data</h5>
+                    <p class="text-muted">
+                        Bado hakuna data ya bei za mazao. Pakia data ili mfumo uweze kufanya kazi.
+                    </p>
+                    <a href="{{ url_for('upload_data') }}" class="btn btn-primary">
+                        <i class="fas fa-upload me-2"></i>Pakia Data
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+{% if data %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Bei za Mazao kwa Mkoa
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="regionChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    Mgawanyo wa Mazao
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="cropChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if data %}
+<script>
+// Prepare data for charts
+const data = {{ data|tojson }};
+const regions = [...new Set(data.map(record => record[2]))];
+const crops = [...new Set(data.map(record => record[3]))];
+
+// Calculate average prices by region
+const regionPrices = {};
+regions.forEach(region => {
+    const regionData = data.filter(record => record[2] === region);
+    const avgPrice = regionData.reduce((sum, record) => sum + record[4], 0) / regionData.length;
+    regionPrices[region] = avgPrice;
+});
+
+// Calculate crop distribution
+const cropCounts = {};
+crops.forEach(crop => {
+    cropCounts[crop] = data.filter(record => record[3] === crop).length;
+});
+
+// Region Chart
+const regionCtx = document.getElementById('regionChart').getContext('2d');
+new Chart(regionCtx, {
+    type: 'bar',
+    data: {
+        labels: Object.keys(regionPrices),
+        datasets: [{
+            label: 'Bei ya Wastani (TZS)',
+            data: Object.values(regionPrices),
+            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    callback: function(value) {
+                        return value.toLocaleString() + ' TZS';
+                    }
+                }
+            }
+        }
+    }
+});
+
+// Crop Distribution Chart
+const cropCtx = document.getElementById('cropChart').getContext('2d');
+new Chart(cropCtx, {
+    type: 'doughnut',
+    data: {
+        labels: Object.keys(cropCounts),
+        datasets: [{
+            data: Object.values(cropCounts),
+            backgroundColor: [
+                '#FF6384',
+                '#36A2EB',
+                '#FFCE56',
+                '#4BC0C0',
+                '#9966FF',
+                '#FF9F40'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

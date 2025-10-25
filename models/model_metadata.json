@@ -1,0 +1,5 @@
+{
+  "model_name": "Random Forest",
+  "trained_at": "2025-10-26T01:22:53.917723",
+  "model_path": "models/crop_price_model.pkl"
+}
