@@ -11,3 +11,6 @@ numpy
 # Machine Learning libraries
 scikit-learn
 joblib
+
+# Production Web Server
+gunicorn
